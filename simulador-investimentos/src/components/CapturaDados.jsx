@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const CapturaDados = () => {
+const CapturaDados =  props  => {
   const [valorInicial, setValorInicial] = useState(0)
   const [aporteMensal, setAporteMensal] = useState(0)
   const [taxaJuros, setTaxaJuros] = useState(0)
@@ -16,7 +16,7 @@ const CapturaDados = () => {
         </p>
     
         <div className='row'>
-            <div className="col-6 mb-3">
+            <div className="col-md-12 col-lg-6 mb-3">
                 <label className="form-label">
                     Valor Inicial (R$)
                 </label>
@@ -28,7 +28,7 @@ const CapturaDados = () => {
                 />
             </div>
 
-            <div className="col-6 mb-3">
+            <div className="col-md-12 col-lg-6 mb-3">
                 <label className="form-label">
                     Aporte Mensal (R$)
                 </label>
@@ -42,7 +42,7 @@ const CapturaDados = () => {
         </div>
 
         <div className='row'>
-            <div className="col-6 mb-3">
+            <div className="col-md-12 col-lg-6 mb-3">
                 <label className="form-label">
                     Taxa de Juros (% ao mês)
                 </label>
@@ -54,7 +54,7 @@ const CapturaDados = () => {
                 />
             </div>
 
-            <div className="col-6 mb-3">
+            <div className="col-md-12 col-lg-6 mb-3">
                 <label className="form-label">
                     Período (meses)
                 </label>
@@ -68,17 +68,32 @@ const CapturaDados = () => {
         </div>
 
         <div className='row'>
-            <div className='col-8'>
+            <div className='col-md-12 col-lg-8'>
                 <button className="btn btn-outline-primary w-100" style={{backgroundColor: '#007bff', color: '#fff'}}
-                onClick={() => console.log('Calcular')}
+                onClick={() => {
+                    const taxa = taxaJuros / 100
+                    let montante = valorInicial
+                    for (let i = 0; i < periodo; i++) {
+                        montante = montante * (1 + taxa) + aporteMensal
+                    }
+                    const totalInvestido = valorInicial + aporteMensal * periodo
+                    const totalJuros = montante - totalInvestido
+                    {props.onCalcular({
+                        valorFinal: montante,
+                        totalInvestido: totalInvestido,
+                        totalJuros: totalJuros,
+                        numAportes: periodo,
+                        rentabilidade: ((montante / totalInvestido - 1) * 100)
+                    })}
+                }}
                 >
                     Calcular
                 </button>
             </div>
 
-            <div className='col-4'>
+            <div className='col-md-12 col-lg-4'>
                 <button className="btn btn-outline-primary w-100" style={{backgroundColor: '#fff' , color: '#007bff'}}
-                onClick={() => console.log('Limpar')}
+                onClick={() => { setValorInicial(0); setAporteMensal(0); setTaxaJuros(0); setPeriodo(0); }}
                 >
                     Limpar
                 </button>
