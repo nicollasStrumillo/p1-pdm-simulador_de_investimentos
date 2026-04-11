@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import CapturaDados from './components/CapturaDados'
 
 function App() {
   return (
     <div className="container">
       <div className="row">
         <div className="col">
-          <h1>Hello, Investimentos</h1>
+          <CapturaDados />
         </div>
       </div>
     </div>
